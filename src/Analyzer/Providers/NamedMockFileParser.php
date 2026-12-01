@@ -295,6 +295,12 @@ final class NamedMockFileParser
 
         $prefix = '';
         while ($i < $limit && $this->tokens[$i]->text !== ';') {
+            if ($this->tokens[$i]->text === '}') {
+                $prefix = '';
+                ++$i;
+                continue;
+            }
+
             $entryKind = $kind;
             if ($this->tokens[$i]->id === T_FUNCTION) {
                 $entryKind = 'function';
@@ -311,6 +317,11 @@ final class NamedMockFileParser
 
             $name = ltrim($this->tokens[$i]->text, '\\');
             ++$i;
+            if ($i + 1 < $limit && $this->tokens[$i]->id === T_NS_SEPARATOR && $this->tokens[$i + 1]->text === '{') {
+                $prefix = $name . '\\';
+                $i += 2;
+                continue;
+            }
             if ($i < $limit && $this->tokens[$i]->text === '{') {
                 $prefix = $name . '\\';
                 ++$i;
@@ -585,11 +596,11 @@ final class NamedMockFileParser
                 $i = $this->skipAnonymousClass($i + 1, $end) - 1;
                 continue;
             }
-            if ($tok->id === T_FUNCTION && !TraitMockTokenScope::isMemberAccess($this->tokens, $i)) {
+            if ($tok->id === T_FUNCTION && !TraitMockTokenScope::isMemberAccess($this->tokens, $i) && !$this->isNamedArgumentLabel($i, $end)) {
                 $i = $this->skipClosure($i, $end) - 1;
                 continue;
             }
-            if ($tok->id === T_FN && !TraitMockTokenScope::isMemberAccess($this->tokens, $i)) {
+            if ($tok->id === T_FN && !TraitMockTokenScope::isMemberAccess($this->tokens, $i) && !$this->isNamedArgumentLabel($i, $end)) {
                 $i = $this->skipArrowFunction($i, $end) - 1;
                 continue;
             }
@@ -973,17 +984,17 @@ final class NamedMockFileParser
                 continue;
             }
 
-            if ($tok->id === T_FUNCTION && !TraitMockTokenScope::isMemberAccess($this->tokens, $i)) {
+            if ($tok->id === T_FUNCTION && !TraitMockTokenScope::isMemberAccess($this->tokens, $i) && !$this->isNamedArgumentLabel($i, $end)) {
                 $i = $this->walkClosure($i, $end, $state, $imports, $classCtx) - 1;
                 continue;
             }
 
-            if ($tok->id === T_FN && !TraitMockTokenScope::isMemberAccess($this->tokens, $i)) {
+            if ($tok->id === T_FN && !TraitMockTokenScope::isMemberAccess($this->tokens, $i) && !$this->isNamedArgumentLabel($i, $end)) {
                 $i = $this->walkArrowFunction($i, $end, $state, $imports, $classCtx) - 1;
                 continue;
             }
 
-            if ($tok->id === T_MATCH && !TraitMockTokenScope::isMemberAccess($this->tokens, $i)) {
+            if ($tok->id === T_MATCH && !TraitMockTokenScope::isMemberAccess($this->tokens, $i) && !$this->isNamedArgumentLabel($i, $end)) {
                 $i = $this->walkMatchExpression($i, $end, $state, $imports, $classCtx, $effectiveUnconditional && !$inNullsafeChain) - 1;
                 continue;
             }
@@ -1670,6 +1681,11 @@ final class NamedMockFileParser
         }
 
         return $i;
+    }
+
+    private function isNamedArgumentLabel(int $idx, int $limit): bool
+    {
+        return $idx + 1 < $limit && $this->tokens[$idx + 1]->text === ':';
     }
 
     private function isNamedFunctionDecl(int $fnIdx, int $limit): bool

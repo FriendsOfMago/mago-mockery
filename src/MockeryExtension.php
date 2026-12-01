@@ -25,7 +25,7 @@ final class MockeryExtension
         return new Extension(
             identifier: self::PACKAGE,
             name: 'Mockery',
-            version: self::version(),
+            version: self::resolveVersion(),
             analyzerPlugins: self::plugins(),
         );
     }
@@ -45,12 +45,15 @@ final class MockeryExtension
         return $plugins;
     }
 
-    private static function version(): string
+    private static function resolveVersion(): string
     {
-        if (!class_exists(InstalledVersions::class) || !InstalledVersions::isInstalled(self::PACKAGE)) {
-            return self::VERSION;
+        if (class_exists(InstalledVersions::class) && InstalledVersions::isInstalled(self::PACKAGE)) {
+            $pretty = InstalledVersions::getPrettyVersion(self::PACKAGE);
+            if ($pretty !== null && $pretty !== '' && $pretty !== '1.0.0+no-version-set') {
+                return $pretty;
+            }
         }
 
-        return InstalledVersions::getPrettyVersion(self::PACKAGE) ?? self::VERSION;
+        return self::VERSION;
     }
 }

@@ -907,6 +907,114 @@ PHP;
         'NamedMockIndex::reset() must clear indexed records between generations.',
     );
 
+    $resolveFetch = static function (NamedMockIndex $index, string $source, string $needle, string $alias, int $offset = 0): ?array {
+        $pos = strpos($source, $needle);
+        if ($pos === false) {
+            throw new RuntimeException("NamedMock needle not found: {$needle}");
+        }
+        $start = $pos + $offset;
+
+        return $index->targetsForFetch(new Span($start, $pos + strlen($needle)), $alias);
+    };
+
+    $groupUseSource = <<<'PHP'
+<?php
+namespace Tests;
+use Mockery;
+use App\Services\{Foo, Bar as BarAlias, Sub\Baz,};
+use \App\Single\{Qux};
+use Root\{Item};
+function testGroupUse(): void {
+    Mockery::namedMock('G1', Foo::class);
+    Mockery::namedMock('G2', BarAlias::class);
+    Mockery::namedMock('G3', Baz::class);
+    Mockery::namedMock('G4', Qux::class);
+    Mockery::namedMock('G5', Item::class);
+    Mockery::fetchMock('G1');
+    Mockery::fetchMock('G2');
+    Mockery::fetchMock('G3');
+    Mockery::fetchMock('G4');
+    Mockery::fetchMock('G5');
+}
+PHP;
+    $namedIndex->indexSource($groupUseSource);
+    $check(
+        $resolveFetch($namedIndex, $groupUseSource, "Mockery::fetchMock('G1')", 'G1') === ['App\\Services\\Foo'],
+        'PHP 8 group use must preserve namespace prefix for unqualified class import.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $groupUseSource, "Mockery::fetchMock('G2')", 'G2') === ['App\\Services\\Bar'],
+        'PHP 8 group use must preserve namespace prefix for aliased class import.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $groupUseSource, "Mockery::fetchMock('G3')", 'G3') === ['App\\Services\\Sub\\Baz'],
+        'PHP 8 group use must preserve namespace prefix for sub-namespace class import.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $groupUseSource, "Mockery::fetchMock('G4')", 'G4') === ['App\\Single\\Qux'],
+        'PHP 8 group use with leading backslash must preserve namespace prefix.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $groupUseSource, "Mockery::fetchMock('G5')", 'G5') === ['Root\\Item'],
+        'PHP 8 group use with single-segment prefix must preserve namespace prefix.',
+    );
+    $namedIndex->reset();
+
+    $namedArgSource = <<<'PHP'
+<?php
+namespace N;
+use Mockery;
+class NamedArgCase {
+    public function setUp(): void {
+        $this->run(function: 'x');
+        Mockery::namedMock('LifecycleFn', Foo::class);
+        $this->run(fn: $cb);
+        Mockery::namedMock('LifecycleArrow', Bar::class);
+    }
+    public function testExpressionNamedArgs(object $obj, callable $cb): void {
+        Mockery::namedMock('ExprA', Foo::class);
+        $obj->run(fn: $cb, mock: Mockery::fetchMock('ExprA'));
+        $obj->run(fn: fn () => Mockery::namedMock('ExprA', Wrong::class), mock: Mockery::fetchMock('ExprA'));
+        $obj->run(function: 'x', mock: Mockery::namedMock('ExprB', Bar::class));
+        Mockery::fetchMock('ExprB');
+        $obj->run(function: 'x', mock: Mockery::fetchMock('ExprB'));
+        $obj->run(match: 'x', mock: Mockery::fetchMock('ExprA'));
+        Mockery::fetchMock('LifecycleFn');
+        Mockery::fetchMock('LifecycleArrow');
+    }
+}
+PHP;
+    $namedIndex->indexSource($namedArgSource);
+    $check(
+        $resolveFetch($namedIndex, $namedArgSource, "fn: \$cb, mock: Mockery::fetchMock('ExprA')", 'ExprA', strlen('fn: $cb, mock: ')) === ['N\\Foo'],
+        'fn: named argument must not trigger arrow-function skipping and drop later fetchMock().',
+    );
+    $check(
+        $resolveFetch($namedIndex, $namedArgSource, "fn: fn () => Mockery::namedMock('ExprA', Wrong::class), mock: Mockery::fetchMock('ExprA')", 'ExprA', strlen("fn: fn () => Mockery::namedMock('ExprA', Wrong::class), mock: ")) === ['N\\Foo'],
+        'Real arrow function passed to fn: named argument must still stay isolated from outer scope.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $namedArgSource, "Mockery::fetchMock('ExprB')", 'ExprB') === ['N\\Bar'],
+        'function: named argument must not drop later namedMock() in same call.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $namedArgSource, "mock: Mockery::fetchMock('ExprB')", 'ExprB', strlen('mock: ')) === ['N\\Bar'],
+        'function: named argument must not drop later fetchMock() in same call.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $namedArgSource, "match: 'x', mock: Mockery::fetchMock('ExprA')", 'ExprA', strlen("match: 'x', mock: ")) === ['N\\Foo'],
+        'match: named argument must not interfere with later fetchMock() in same call.',
+    );
+    $check(
+        $resolveFetch($namedIndex, $namedArgSource, "Mockery::fetchMock('LifecycleFn')", 'LifecycleFn') === ['N\\Foo'],
+        'function: named argument in setUp() must not drop later lifecycle namedMock().',
+    );
+    $check(
+        $resolveFetch($namedIndex, $namedArgSource, "Mockery::fetchMock('LifecycleArrow')", 'LifecycleArrow') === ['N\\Bar'],
+        'fn: named argument in setUp() must not drop later lifecycle namedMock().',
+    );
+    $namedIndex->reset();
+
     $pluginRegistry = new PluginRegistry();
     (new MockeryPlugin())->register($pluginRegistry);
     if (method_exists($pluginRegistry, 'getClassInitializers')) {
@@ -976,6 +1084,7 @@ PHP;
     $check(
         $extension->identifier === 'alfredbez/mago-mockery'
             && $extension->version !== ''
+            && $extension->version !== '1.0.0+no-version-set'
             && count($extension->analyzerPlugins) === 2,
         'MockeryExtension::create() must expose package identifier, non-empty version, and plugins.',
     );
