@@ -1,10 +1,7 @@
 name: CodSpeed
 
+# Re-enable push/pull_request once the CodSpeed GitHub App is installed on FriendsOfMago.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

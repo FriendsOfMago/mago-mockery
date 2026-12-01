@@ -75,9 +75,7 @@ jobs:
 
       - name: Install dependencies (latest compatible Mago)
         if: matrix.mago == 'latest'
-        run: |
-          composer install --no-interaction --prefer-dist --no-progress
-          composer update --no-interaction --prefer-dist --no-progress carthage-software/mago
+        run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Install dependencies (pinned Mago)
         if: matrix.mago != 'latest'
@@ -91,7 +89,9 @@ jobs:
         run: test "$(php vendor/bin/mago --version)" = "mago ${{ matrix.mago }}"
 
       - name: Syntax-check sources
-        run: find src bin resources -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: |
+          find src bin resources -name '*.php' -print0 | xargs -0 -n1 php -l
+          php -l bin/mago-mockery-worker
 
       - name: Validate extension
         run: vendor/bin/mago extension validate

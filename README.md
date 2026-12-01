@@ -1,9 +1,9 @@
-# alfredbez/mago-mockery
+# friendsofmago/mago-mockery
 
-[![ci](https://github.com/alfredbez/mago-mockery/actions/workflows/ci.yml/badge.svg)](https://github.com/alfredbez/mago-mockery/actions/workflows/ci.yml)
-[![Packagist version](https://img.shields.io/packagist/v/alfredbez/mago-mockery.svg)](https://packagist.org/packages/alfredbez/mago-mockery)
-[![Packagist downloads](https://img.shields.io/packagist/dt/alfredbez/mago-mockery.svg)](https://packagist.org/packages/alfredbez/mago-mockery)
-![PHP](https://img.shields.io/badge/php-8.1%20to%208.6-777BB4)
+[![ci](https://github.com/FriendsOfMago/mago-mockery/actions/workflows/ci.yml/badge.svg)](https://github.com/FriendsOfMago/mago-mockery/actions/workflows/ci.yml)
+[![Packagist version](https://img.shields.io/packagist/v/friendsofmago/mago-mockery.svg)](https://packagist.org/packages/friendsofmago/mago-mockery)
+[![Packagist downloads](https://img.shields.io/packagist/dt/friendsofmago/mago-mockery.svg)](https://packagist.org/packages/friendsofmago/mago-mockery)
+![PHP](https://img.shields.io/badge/php-%5E8.1-777BB4)
 [![Mago](https://img.shields.io/badge/mago-%5E1.60.2-blue)](https://github.com/carthage-software/mago)
 [![Mockery](https://img.shields.io/badge/mockery-%5E1.6-red)](https://github.com/mockery/mockery)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -28,7 +28,7 @@ $this->acceptApiClient($api); // invalid-argument: a Greeter mock is not an ApiC
 Requires PHP 8.1 or newer, Mago `^1.60.2`, and Mockery `^1.6`.
 
 ```shell
-composer require --dev alfredbez/mago-mockery
+composer require --dev friendsofmago/mago-mockery
 ```
 
 Register the bundled worker in `mago.toml`:
@@ -59,7 +59,7 @@ vendor/bin/mago analyze
 
 | Code | Level | What it reports |
 | --- | --- | --- |
-| `alfredbez/mockery/unknown-mocked-method` | error | A literal or higher-order method name passed to `shouldReceive()`, `shouldNotReceive()`, `allows()`, `expects()`, `shouldHaveReceived()`, or `shouldNotHaveReceived()` does not exist on the mocked class. Opt-in with `MAGO_MOCKERY_STRICT_METHODS=1`. |
+| `mockery/unknown-mocked-method` | error | A literal or higher-order method name passed to `shouldReceive()`, `shouldNotReceive()`, `allows()`, `expects()`, `shouldHaveReceived()`, or `shouldNotHaveReceived()` does not exist on the mocked class. Opt-in with `MAGO_MOCKERY_STRICT_METHODS=1`. |
 
 The check also reads Demeter chain roots (`'user->name'`) and associative array map keys passed to `allows()` or `expects()`. It skips:
 
@@ -72,13 +72,13 @@ To silence the check in one project:
 
 ```toml
 [analyzer]
-ignore = ["alfredbez/mockery/unknown-mocked-method"]
+ignore = ["mockery/unknown-mocked-method"]
 ```
 
 To silence one call:
 
 ```php
-// @mago-ignore analysis:alfredbez/mockery/unknown-mocked-method
+// @mago-ignore analysis:mockery/unknown-mocked-method
 $mock->shouldReceive('handledByMagicCall');
 ```
 
@@ -102,21 +102,21 @@ $mock->shouldReceive('handledByMagicCall');
 
 This project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from `1.0.0`.
 
-**Public PHP API.** `AlfredBez\MagoMockery\MockeryExtension::create()` is the supported entry point. Analyzer plugins, providers, hooks, and helper classes under `AlfredBez\MagoMockery\Analyzer` are `@internal`. They can change without a major version bump.
+**Public PHP API.** `MagoMockery\MockeryExtension::create()` and `MagoMockery\MockeryExtension::plugins()` are the supported entry points. Analyzer plugins, providers, hooks, and helper classes under `MagoMockery\Analyzer` are `@internal`. They can change without a major version bump.
 
 **Worker.** `bin/mago-mockery-worker` (Composer `vendor/bin/mago-mockery-worker`) is the supported CLI. Stdout is the Mago extension protocol. Diagnostics and warnings go to stderr.
 
-**Diagnostic codes.** `alfredbez/mockery/unknown-mocked-method` is the only extension-owned analyzer code today. It is **opt-in**. The default worker does not emit it unless `MAGO_MOCKERY_STRICT_METHODS` is set to `1`, `true`, `yes`, or `on`. Adding a new default-on diagnostic is a minor bump. Changing the meaning of an existing code, removing a code, or turning an opt-in check on by default is a major bump.
+**Diagnostic codes.** `mockery/unknown-mocked-method` is the only extension-owned analyzer code today. It is **opt-in**. The default worker does not emit it unless `MAGO_MOCKERY_STRICT_METHODS` is set to `1`, `true`, `yes`, or `on`. Adding a new default-on diagnostic is a minor bump. Changing the meaning of an existing code, removing a code, or turning an opt-in check on by default is a major bump.
 
-**Suppression.** Project-wide `[analyzer] ignore = ["alfredbez/mockery/unknown-mocked-method"]` and per-call `// @mago-ignore analysis:alfredbez/mockery/unknown-mocked-method` remain supported.
+**Suppression.** Project-wide `[analyzer] ignore = ["mockery/unknown-mocked-method"]` and per-call `// @mago-ignore analysis:mockery/unknown-mocked-method` remain supported.
 
-**Supported floors.** PHP `~8.1` through `~8.6`, Mago `^1.60.2` (verified on `1.60.2` and `1.61.0`), Mockery `^1.6`.
+**Supported floors.** PHP `^8.1`, Mago `^1.60.2` (verified on `1.60.2`, `1.61.0`, and `1.62.0`), Mockery `^1.6`.
 
 ## Known limitations
 
-- Passing `Mockery::mock(ApiClient::class)` to a parameter typed `Greeter&MockInterface` is accepted by Mago `1.60.2` through `1.61.0`. Mago does not compare intersections member by member yet. The case is pinned in `tests/fixtures/Negative.php`.
-- Calling a `protected` method directly on a mock after `->makePartial()->shouldAllowMockingProtectedMethods()` reports Mago's own `invalid-method-access`, or `non-documented-method` when the class defines `__call`. Mago `1.60.2` through `1.61.0` does not expose receiver types to `IssueFilterContext`, so the extension does not filter those diagnostics. Filtering by source text would also hide real visibility bugs on non-mocks.
-- Literal and higher-order method names are only checked when `MAGO_MOCKERY_STRICT_METHODS=1` is set. Without it, `shouldReceive('doesNotExist')` and `shouldReceive()->doesNotExist()` stay silent. With it, each unknown higher-order call reports exactly one `alfredbez/mockery/unknown-mocked-method` diagnostic.
+- Passing `Mockery::mock(ApiClient::class)` to a parameter typed `Greeter&MockInterface` is accepted by Mago `1.60.2` through `1.62.0`. Mago does not compare intersections member by member yet. The case is pinned in `tests/fixtures/Negative.php`.
+- Calling a `protected` method directly on a mock after `->makePartial()->shouldAllowMockingProtectedMethods()` reports Mago's own `invalid-method-access`, or `non-documented-method` when the class defines `__call`. Mago `1.60.2` through `1.62.0` does not expose receiver types to `IssueFilterContext`, so the extension does not filter those diagnostics. Filtering by source text would also hide real visibility bugs on non-mocks.
+- Literal and higher-order method names are only checked when `MAGO_MOCKERY_STRICT_METHODS=1` is set. Without it, `shouldReceive('doesNotExist')` and `shouldReceive()->doesNotExist()` stay silent. With it, each unknown higher-order call reports exactly one `mockery/unknown-mocked-method` diagnostic.
 - In strict mode, the analyzer reports an unknown mocked method unless a `shouldAllowMockingMethod()` call on the same mock identity (a local variable or a straight-line `$this->property`) dominates the expectation without a reassignment or unmerged branch split.
 
 ## Development
