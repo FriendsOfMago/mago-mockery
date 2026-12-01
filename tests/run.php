@@ -592,16 +592,16 @@ $failures += assertHistograms('strict default mode', $strictDefault, [
 ]);
 $failures += assertHistograms('strict enabled mode', $strictEnabled, [
     'tests/strict-fixtures/StrictMethods.php' => [
-        'alfredbez/mockery/unknown-mocked-method' => 13,
+        'mockery/unknown-mocked-method' => 13,
     ],
     'tests/strict-fixtures/Wave9StrictGaps.php' => [
-        'alfredbez/mockery/unknown-mocked-method' => 7,
+        'mockery/unknown-mocked-method' => 7,
     ],
     'tests/strict-fixtures/Wave12Strict.php' => [
-        'alfredbez/mockery/unknown-mocked-method' => 5,
+        'mockery/unknown-mocked-method' => 5,
     ],
     'tests/strict-fixtures/StrictAllowancesAndUnions.php' => [
-        'alfredbez/mockery/unknown-mocked-method' => 14,
+        'mockery/unknown-mocked-method' => 14,
         ...$mago160UnpackRefIssues,
     ],
 ]);
@@ -618,7 +618,7 @@ foreach ([
         'strict enabled mode',
         $strictEnabled,
         'tests/strict-fixtures/Wave9StrictGaps.php',
-        'alfredbez/mockery/unknown-mocked-method',
+        'mockery/unknown-mocked-method',
         "Method `{$missingMethod}` does not exist on mocked type `{$targetType}`",
         1,
     );
@@ -628,7 +628,7 @@ foreach (['missing', 'dynAfterReassign', 'dynConditional', 'dynAfterUnset', 'dyn
         'strict enabled mode',
         $strictEnabled,
         'tests/strict-fixtures/Wave12Strict.php',
-        'alfredbez/mockery/unknown-mocked-method',
+        'mockery/unknown-mocked-method',
         "Method `{$missingMethod}` does not exist on mocked type `MockeryFixture\\Strict\\StrictGreeter`",
         1,
     );
@@ -653,7 +653,7 @@ foreach ([
         'strict enabled mode',
         $strictEnabled,
         'tests/strict-fixtures/StrictAllowancesAndUnions.php',
-        'alfredbez/mockery/unknown-mocked-method',
+        'mockery/unknown-mocked-method',
         "Method `{$missingMethod}` does not exist on mocked type `MockeryFixture\\Strict\\StrictGreeter`",
         1,
     );
@@ -662,7 +662,7 @@ $failures += assertMessageCount(
     'strict enabled mode',
     $strictEnabled,
     'tests/strict-fixtures/StrictAllowancesAndUnions.php',
-    'alfredbez/mockery/unknown-mocked-method',
+    'mockery/unknown-mocked-method',
     'Method `missingCase` does not exist on mocked type `MockeryFixture\\Strict\\StrictGreeter`',
     0,
 );
@@ -738,7 +738,7 @@ foreach ([
         'strict enabled mode',
         $strictEnabled,
         'tests/strict-fixtures/StrictMethods.php',
-        'alfredbez/mockery/unknown-mocked-method',
+        'mockery/unknown-mocked-method',
         "Method `{$missingMethod}` does not exist on mocked type `MockeryFixture\\Strict\\StrictGreeter`",
         1,
     );

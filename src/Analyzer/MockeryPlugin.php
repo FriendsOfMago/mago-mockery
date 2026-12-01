@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace AlfredBez\MagoMockery\Analyzer;
+namespace MagoMockery\Analyzer;
 
-use AlfredBez\MagoMockery\Analyzer\Providers\AsUndefinedMethodProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\ExpectationAndMatcherSignatureProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\MockeryPhpUnitInitializer;
-use AlfredBez\MagoMockery\Analyzer\Providers\MockFactoryReturnTypeProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\MockHelperFunctionReturnTypeProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\NoArgumentFactoryProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\StrictMockedMethodHook;
-use AlfredBez\MagoMockery\Analyzer\Providers\TraitMockConstantIssueFilter;
-use AlfredBez\MagoMockery\Analyzer\Providers\VerificationProvider;
+use MagoMockery\Analyzer\Providers\AsUndefinedMethodProvider;
+use MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
+use MagoMockery\Analyzer\Providers\ExpectationAndMatcherSignatureProvider;
+use MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
+use MagoMockery\Analyzer\Providers\MockeryPhpUnitInitializer;
+use MagoMockery\Analyzer\Providers\MockFactoryReturnTypeProvider;
+use MagoMockery\Analyzer\Providers\MockHelperFunctionReturnTypeProvider;
+use MagoMockery\Analyzer\Providers\NoArgumentFactoryProvider;
+use MagoMockery\Analyzer\Providers\StrictMockedMethodHook;
+use MagoMockery\Analyzer\Providers\TraitMockConstantIssueFilter;
+use MagoMockery\Analyzer\Providers\VerificationProvider;
 use Mago\Sdk\Analyzer\MethodTarget;
 use Mago\Sdk\Analyzer\Plugin;
 use Mago\Sdk\Analyzer\PluginDefinition;
@@ -40,7 +40,7 @@ final class MockeryPlugin implements Plugin
     public function getDefinition(): PluginDefinition
     {
         return new PluginDefinition(
-            identifier: 'alfredbez/mockery',
+            identifier: 'mockery',
             name: 'Mockery',
             description: 'Types Mockery mocks as an intersection of the mocked class and MockInterface, and resolves higher-order message calls.',
             defaultEnabled: true,

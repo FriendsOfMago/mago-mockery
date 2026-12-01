@@ -31,10 +31,10 @@
                 "possibly-invalid-argument": 126
             },
             "added_by_code": {
-                "alfredbez/mockery/unknown-mocked-method": 41,
                 "invalid-argument": 3,
                 "invalid-method-access": 1,
                 "mixed-argument": 2,
+                "mockery/unknown-mocked-method": 41,
                 "non-documented-method": 4
             }
         },
@@ -92,12 +92,12 @@
                 "too-few-arguments": 7
             },
             "added_by_code": {
-                "alfredbez/mockery/unknown-mocked-method": 9,
                 "invalid-argument": 7,
                 "invalid-method-access": 6,
                 "invalid-type-cast": 2,
                 "less-specific-nested-argument-type": 1,
                 "mixed-assignment": 2,
+                "mockery/unknown-mocked-method": 9,
                 "non-documented-method": 5,
                 "non-existent-method": 28,
                 "non-existent-property": 3,

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AlfredBez\MagoMockery\Analyzer\Providers;
+namespace MagoMockery\Analyzer\Providers;
 
 use Mago\Sdk\Analyzer\ClassInitializerProvider;
 use Mago\Sdk\Analyzer\ClassInitializerProviderContext;

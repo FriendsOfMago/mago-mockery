@@ -263,7 +263,7 @@
       "sources": ["mockery-mock"],
       "fixture": "<?php interface Greeter { public function greet(string $n): string; } Mockery::mock(Greeter::class)->shouldReceive('doesNotExist');",
       "semantics": "When Mockery's allowMockingNonExistentMethods is disabled, mocking a non-existent method fails at runtime.",
-      "analyzer_expectation": "When MAGO_MOCKERY_STRICT_METHODS=1 is set, report alfredbez/mockery/unknown-mocked-method for literal method names (and Demeter chain roots or map keys) missing from the mocked target class, while skipping __call/__callStatic/@method/@mixin hierarchies, stdClass intersections, explicit shouldAllowMockingMethod() declarations in scope, dynamic names, and anonymous mocks.",
+      "analyzer_expectation": "When MAGO_MOCKERY_STRICT_METHODS=1 is set, report mockery/unknown-mocked-method for literal method names (and Demeter chain roots or map keys) missing from the mocked target class, while skipping __call/__callStatic/@method/@mixin hierarchies, stdClass intersections, explicit shouldAllowMockingMethod() declarations in scope, dynamic names, and anonymous mocks.",
       "negative_control": "Default mode (unset MAGO_MOCKERY_STRICT_METHODS) registers no hook and reports zero issues; strict mode stays silent on valid methods, inherited @method/@mixin/trait __call targets, stdClass intersections, in-scope shouldAllowMockingMethod(), dynamic method names, and anonymous mocks, while still reporting non-allowed methods in the same or another scope.",
       "priority": "P2",
       "versions": "Runtime-verified on PHP 8.3, Mockery 1.6.15, Mago 1.60.2.",

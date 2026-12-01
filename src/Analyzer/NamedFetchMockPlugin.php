@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace AlfredBez\MagoMockery\Analyzer;
+namespace MagoMockery\Analyzer;
 
-use AlfredBez\MagoMockery\Analyzer\Providers\MockTypeFactory;
-use AlfredBez\MagoMockery\Analyzer\Providers\NamedMockIndex;
+use MagoMockery\Analyzer\Providers\MockTypeFactory;
+use MagoMockery\Analyzer\Providers\NamedMockIndex;
 use Mago\Sdk\Analyzer\MethodReturnTypeProvider;
 use Mago\Sdk\Analyzer\MethodTarget;
 use Mago\Sdk\Analyzer\Plugin;
@@ -32,7 +32,7 @@ final class NamedFetchMockPlugin implements Plugin, MethodReturnTypeProvider
     public function getDefinition(): PluginDefinition
     {
         return new PluginDefinition(
-            identifier: 'alfredbez/mockery-named-fetch',
+            identifier: 'mockery-named-fetch',
             name: 'Mockery Named Fetch',
             description: 'Resolves same-file namedMock() targets for fetchMock() calls.',
             defaultEnabled: true,

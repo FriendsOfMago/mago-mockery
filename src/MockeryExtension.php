@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace AlfredBez\MagoMockery;
+namespace MagoMockery;
 
-use AlfredBez\MagoMockery\Analyzer\MockeryPlugin;
-use AlfredBez\MagoMockery\Analyzer\NamedFetchMockPlugin;
 use Composer\InstalledVersions;
 use Mago\Sdk\Analyzer\Plugin;
 use Mago\Sdk\Extension;
+use MagoMockery\Analyzer\MockeryPlugin;
+use MagoMockery\Analyzer\NamedFetchMockPlugin;
 
 use function class_exists;
 
@@ -16,7 +16,7 @@ final class MockeryExtension
 {
     public const VERSION = '1.0.2';
 
-    private const PACKAGE = 'alfredbez/mago-mockery';
+    private const PACKAGE = 'friendsofmago/mago-mockery';
 
     private function __construct() {}
 

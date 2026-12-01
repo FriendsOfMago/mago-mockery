@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace MockeryBench;
 
-use AlfredBez\MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\MockTypeFactory;
-use AlfredBez\MagoMockery\Analyzer\Providers\NoArgumentFactoryProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\VerificationProvider;
+use MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
+use MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
+use MagoMockery\Analyzer\Providers\MockTypeFactory;
+use MagoMockery\Analyzer\Providers\NoArgumentFactoryProvider;
+use MagoMockery\Analyzer\Providers\VerificationProvider;
 use Mago\Sdk\Analyzer\Argument;
 use Mago\Sdk\Analyzer\CallableSignatureProviderContext;
 use Mago\Sdk\Analyzer\Codebase;

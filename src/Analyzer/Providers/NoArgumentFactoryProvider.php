@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AlfredBez\MagoMockery\Analyzer\Providers;
+namespace MagoMockery\Analyzer\Providers;
 
 use Mago\Sdk\Analyzer\CallableSignatureOverride;
 use Mago\Sdk\Analyzer\CallableSignatureProviderContext;

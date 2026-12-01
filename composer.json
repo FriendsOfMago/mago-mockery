@@ -1,9 +1,9 @@
 {
-    "name": "alfredbez/mago-mockery",
+    "name": "friendsofmago/mago-mockery",
     "description": "Mockery support for the Mago static analyzer.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/alfredbez/mago-mockery",
+    "homepage": "https://github.com/FriendsOfMago/mago-mockery",
     "keywords": ["mago", "mockery", "static-analysis", "extension", "php"],
     "authors": [
         {
@@ -12,11 +12,11 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/alfredbez/mago-mockery/issues",
-        "source": "https://github.com/alfredbez/mago-mockery"
+        "issues": "https://github.com/FriendsOfMago/mago-mockery/issues",
+        "source": "https://github.com/FriendsOfMago/mago-mockery"
     },
     "require": {
-        "php": "~8.1.0 || ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 || ~8.6.0",
+        "php": "^8.1",
         "ext-tokenizer": "*",
         "carthage-software/mago": "^1.60.2",
         "composer-runtime-api": "^2.0"
@@ -25,9 +25,12 @@
         "mockery/mockery": "^1.6",
         "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0 || ^13.0"
     },
+    "replace": {
+        "alfredbez/mago-mockery": "self.version"
+    },
     "autoload": {
         "psr-4": {
-            "AlfredBez\\MagoMockery\\": "src/"
+            "MagoMockery\\": "src/"
         }
     },
     "bin": [
@@ -43,7 +46,8 @@
         "test:syntax": "find src bin resources -name '*.php' -print0 | xargs -0 -n1 php -l"
     },
     "config": {
-        "sort-packages": true,
-        "allow-plugins": true
+        "allow-plugins": false,
+        "optimize-autoloader": true,
+        "sort-packages": true
     }
 }

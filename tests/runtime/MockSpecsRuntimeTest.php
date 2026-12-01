@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AlfredBez\MagoMockery\Runtime;
+namespace MagoMockery\Runtime;
 
 use Mockery;
 use Mockery\MockInterface;
@@ -70,7 +70,7 @@ final class MockSpecsRuntimeTest extends TestCase
     #[PreserveGlobalState(false)]
     public function testAliasMockInterceptsStaticCalls(): void
     {
-        $mock = Mockery::mock('alias:AlfredBez\\MagoMockery\\Runtime\\UnloadedAliasTarget');
+        $mock = Mockery::mock('alias:MagoMockery\\Runtime\\UnloadedAliasTarget');
         $mock->shouldReceive('ping')->once()->with('go')->andReturn('pong');
 
         self::assertInstanceOf(MockInterface::class, $mock);
@@ -81,7 +81,7 @@ final class MockSpecsRuntimeTest extends TestCase
     #[PreserveGlobalState(false)]
     public function testOverloadMockInterceptsInstantiation(): void
     {
-        $mock = Mockery::mock('overload:AlfredBez\\MagoMockery\\Runtime\\UnloadedOverloadTarget');
+        $mock = Mockery::mock('overload:MagoMockery\\Runtime\\UnloadedOverloadTarget');
         $mock->shouldReceive('compute')->once()->with(21)->andReturn(42);
 
         $instance = new UnloadedOverloadTarget();

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace AlfredBez\MagoMockery\Runtime;
+namespace MagoMockery\Runtime;
 
 use Mockery;
 use Mockery\Adapter\Phpunit\MockeryTestCase;

@@ -4,12 +4,12 @@
  * Worker entrypoint for projects. Configure the extension host in mago.toml:
  *
  *     [extension-hosts.mockery]
- *     command = ["php", "-d", "xdebug.mode=off", "-d", "pcov.enabled=0", "vendor/alfredbez/mago-mockery/resources/worker.php"]
+ *     command = ["php", "-d", "xdebug.mode=off", "-d", "pcov.enabled=0", "vendor/friendsofmago/mago-mockery/resources/worker.php"]
  */
 
 declare(strict_types=1);
 
-use AlfredBez\MagoMockery\MockeryExtension;
+use MagoMockery\MockeryExtension;
 use Mago\Sdk\Worker;
 
 // stdout is Mago's protocol stream; keep PHP errors and stray bootstrap output on stderr.
@@ -32,9 +32,9 @@ try {
             $candidates[] = $GLOBALS['_composer_autoload_path'];
         }
 
-        // Package installed as vendor/alfredbez/mago-mockery/resources/worker.php.
+        // Package installed as vendor/friendsofmago/mago-mockery/resources/worker.php.
         $candidates[] = dirname(__DIR__, 3) . '/autoload.php';
-        // Invoked via symlinked path repository under vendor/alfredbez/mago-mockery/resources/worker.php.
+        // Invoked via symlinked path repository under vendor/friendsofmago/mago-mockery/resources/worker.php.
         $candidates[] = dirname($script, 4) . '/autoload.php';
         // Invoked via vendor/bin/mago-mockery-worker wrapper.
         $candidates[] = dirname($script, 2) . '/autoload.php';
@@ -53,7 +53,7 @@ try {
             /** @var array<string, list<string>> $map */
             $map = is_file($psr4) ? (require $psr4) : [];
 
-            return in_array($own, array_map(realpath(...), $map['AlfredBez\\MagoMockery\\'] ?? []), true);
+            return in_array($own, array_map(realpath(...), $map['MagoMockery\\'] ?? []), true);
         };
 
         $seen = [];

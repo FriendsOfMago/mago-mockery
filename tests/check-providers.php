@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-use AlfredBez\MagoMockery\Analyzer\MockeryPlugin;
-use AlfredBez\MagoMockery\Analyzer\NamedFetchMockPlugin;
-use AlfredBez\MagoMockery\Analyzer\Providers\AsUndefinedMethodProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
-use AlfredBez\MagoMockery\MockeryExtension;
-use AlfredBez\MagoMockery\Analyzer\Providers\ExpectationAndMatcherSignatureProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\MockFactoryReturnTypeProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\MockHelperFunctionReturnTypeProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\MockTypeFactory;
-use AlfredBez\MagoMockery\Analyzer\Providers\NamedMockIndex;
-use AlfredBez\MagoMockery\Analyzer\Providers\NoArgumentFactoryProvider;
-use AlfredBez\MagoMockery\Analyzer\Providers\TraitMockConstantIssueFilter;
+use MagoMockery\Analyzer\MockeryPlugin;
+use MagoMockery\Analyzer\NamedFetchMockPlugin;
+use MagoMockery\Analyzer\Providers\AsUndefinedMethodProvider;
+use MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
+use MagoMockery\Analyzer\Providers\ExpectationAndMatcherSignatureProvider;
+use MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
+use MagoMockery\Analyzer\Providers\MockFactoryReturnTypeProvider;
+use MagoMockery\Analyzer\Providers\MockHelperFunctionReturnTypeProvider;
+use MagoMockery\Analyzer\Providers\MockTypeFactory;
+use MagoMockery\Analyzer\Providers\NamedMockIndex;
+use MagoMockery\Analyzer\Providers\NoArgumentFactoryProvider;
+use MagoMockery\Analyzer\Providers\TraitMockConstantIssueFilter;
+use MagoMockery\MockeryExtension;
 use Mago\Sdk\Analyzer\Argument;
 use Mago\Sdk\Analyzer\CallableSignatureOverride;
 use Mago\Sdk\Analyzer\CallableSignatureProviderContext;
@@ -1066,8 +1066,10 @@ PHP;
     $check(
         count($defaultPlugins) === 2
             && $defaultPlugins[0] instanceof MockeryPlugin
-            && $defaultPlugins[1] instanceof NamedFetchMockPlugin,
-        'MockeryExtension::plugins() must return MockeryPlugin and NamedFetchMockPlugin by default.',
+            && $defaultPlugins[0]->getDefinition()->identifier === 'mockery'
+            && $defaultPlugins[1] instanceof NamedFetchMockPlugin
+            && $defaultPlugins[1]->getDefinition()->identifier === 'mockery-named-fetch',
+        'MockeryExtension::plugins() must return MockeryPlugin and NamedFetchMockPlugin with FriendsOfMago identifiers by default.',
     );
     $withoutNamedFetch = MockeryExtension::plugins(strictMockedMethods: true, namedFetch: false);
     $check(
@@ -1082,7 +1084,7 @@ PHP;
     );
     $extension = MockeryExtension::create();
     $check(
-        $extension->identifier === 'alfredbez/mago-mockery'
+        $extension->identifier === 'friendsofmago/mago-mockery'
             && $extension->version !== ''
             && $extension->version !== '1.0.0+no-version-set'
             && count($extension->analyzerPlugins) === 2,
