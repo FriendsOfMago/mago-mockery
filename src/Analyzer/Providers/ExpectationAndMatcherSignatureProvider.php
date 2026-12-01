@@ -12,7 +12,6 @@ use Mago\Sdk\Analyzer\MethodTarget;
 use Mago\Sdk\Analyzer\ReturnTypeProviderContext;
 use Mago\Sdk\Analyzer\Type;
 use Mago\Sdk\Analyzer\Type\CallableParameter;
-use Mago\Sdk\Analyzer\Type\NamedObjectType;
 
 /**
  * Refines inaccurate or overly wide Mockery 1.6 parameter docblocks on
@@ -59,10 +58,6 @@ final class ExpectationAndMatcherSignatureProvider implements MethodReturnTypePr
             $targets[] = MethodTarget::exact($class, 'shouldDeferMissing');
         }
 
-        // asUndefined() is declared on Mockery\Mock, not MockInterface. T&MockInterface
-        // therefore looks up the call on T. anyClass() is the only target that fires.
-        $targets[] = MethodTarget::anyClass('asUndefined');
-
         return $targets;
     }
 
@@ -99,14 +94,6 @@ final class ExpectationAndMatcherSignatureProvider implements MethodReturnTypePr
                 ),
                 default => null,
             };
-        }
-
-        if ($method === 'asundefined' && self::isMockReceiver($context->invocation->receiverType)) {
-            return new EffectiveCallableSignature(
-                parameters: [],
-                allowsNamedArguments: true,
-                displayName: 'Mockery\\Mock::asUndefined',
-            );
         }
 
         if (in_array($class, ['mockery\\mock', 'mockery\\mockinterface', 'mockery\\legacymockinterface'], true)) {
@@ -199,10 +186,6 @@ final class ExpectationAndMatcherSignatureProvider implements MethodReturnTypePr
         $class = strtolower($context->invocation->declaringClass ?? '');
         $method = strtolower($context->invocation->name);
 
-        if ($method === 'asundefined' && self::isMockReceiver($context->invocation->receiverType)) {
-            return $context->invocation->receiverType;
-        }
-
         if (in_array($class, ['mockery\\mock', 'mockery\\mockinterface', 'mockery\\legacymockinterface'], true)) {
             if (isset(self::FLUENT_RETURN_SELF_METHODS[$method])) {
                 return $context->invocation->receiverType;
@@ -220,47 +203,5 @@ final class ExpectationAndMatcherSignatureProvider implements MethodReturnTypePr
             'issame' => Type::namedObject('Mockery\\Matcher\\IsSame'),
             default => null,
         };
-    }
-
-    private static function isMockReceiver(?Type $receiverType): bool
-    {
-        if ($receiverType === null) {
-            return false;
-        }
-
-        foreach ($receiverType->atomicTypes as $atomic) {
-            if (self::namedObjectIsMockeryMock($atomic)) {
-                continue;
-            }
-
-            $hasMockIntersection = false;
-            if ($atomic instanceof NamedObjectType) {
-                foreach ($atomic->intersections ?? [] as $intersection) {
-                    if (self::namedObjectIsMockeryMock($intersection)) {
-                        $hasMockIntersection = true;
-                        break;
-                    }
-                }
-            }
-
-            if (!$hasMockIntersection) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static function namedObjectIsMockeryMock(object $atomic): bool
-    {
-        if (!$atomic instanceof NamedObjectType) {
-            return false;
-        }
-
-        $lower = strtolower($atomic->name);
-
-        return $lower === 'mockery\\mock'
-            || $lower === 'mockery\\mockinterface'
-            || $lower === 'mockery\\legacymockinterface';
     }
 }

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AlfredBez\MagoMockery\Analyzer;
 
+use AlfredBez\MagoMockery\Analyzer\Providers\AsUndefinedMethodProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\ExpectationAndMatcherSignatureProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
@@ -54,6 +55,7 @@ final class MockeryPlugin implements Plugin
         $registry->registerMethodReturnTypeProvider(new NoArgumentFactoryProvider());
         $registry->registerMethodReturnTypeProvider(new CompositeExpectationProvider());
         $registry->registerMethodReturnTypeProvider(new ExpectationAndMatcherSignatureProvider());
+        $registry->registerMethodReturnTypeProvider(new AsUndefinedMethodProvider());
         $registry->registerMethodReturnTypeProvider(new VerificationProvider());
         $registry->registerMethodReturnTypeProvider(new HigherOrderMessageProvider());
         if (method_exists($registry, 'registerClassInitializer')) {
