@@ -3,8 +3,10 @@
 declare(strict_types=1);
 
 use AlfredBez\MagoMockery\Analyzer\MockeryPlugin;
+use AlfredBez\MagoMockery\Analyzer\NamedFetchMockPlugin;
 use AlfredBez\MagoMockery\Analyzer\Providers\AsUndefinedMethodProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
+use AlfredBez\MagoMockery\MockeryExtension;
 use AlfredBez\MagoMockery\Analyzer\Providers\ExpectationAndMatcherSignatureProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\MockFactoryReturnTypeProvider;
@@ -951,6 +953,32 @@ PHP;
             'ExpectationAndMatcherSignatureProvider must only register exact targets.',
         );
     }
+
+    $defaultPlugins = MockeryExtension::plugins();
+    $check(
+        count($defaultPlugins) === 2
+            && $defaultPlugins[0] instanceof MockeryPlugin
+            && $defaultPlugins[1] instanceof NamedFetchMockPlugin,
+        'MockeryExtension::plugins() must return MockeryPlugin and NamedFetchMockPlugin by default.',
+    );
+    $withoutNamedFetch = MockeryExtension::plugins(strictMockedMethods: true, namedFetch: false);
+    $check(
+        count($withoutNamedFetch) === 1 && $withoutNamedFetch[0] instanceof MockeryPlugin,
+        'MockeryExtension::plugins(namedFetch: false) must omit NamedFetchMockPlugin.',
+    );
+    $strictRegistry = new PluginRegistry();
+    $withoutNamedFetch[0]->register($strictRegistry);
+    $check(
+        count($strictRegistry->getMethodCallAnalysisHooks()) === 3,
+        'MockeryExtension::plugins(strictMockedMethods: true) must register strict method call analysis hooks.',
+    );
+    $extension = MockeryExtension::create();
+    $check(
+        $extension->identifier === 'alfredbez/mago-mockery'
+            && $extension->version !== ''
+            && count($extension->analyzerPlugins) === 2,
+        'MockeryExtension::create() must expose package identifier, non-empty version, and plugins.',
+    );
 
     fwrite(STDOUT, "Provider type and signature checks passed.\n");
 })();

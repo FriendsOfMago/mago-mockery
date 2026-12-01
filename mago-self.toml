@@ -2,7 +2,7 @@ version = "1"
 php-version = "8.3"
 
 [source]
-paths = ["src", "bin"]
+paths = ["src", "bin", "resources"]
 includes = ["vendor"]
 
 [analyzer]

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b10ddc0d6fab785eec6efe562118ed94",
+    "content-hash": "2705e309b16fe5bc4d912fb0d782d26d",
     "packages": [
         {
             "name": "carthage-software/mago",
@@ -2009,5 +2009,5 @@
         "ext-tokenizer": "*"
     },
     "platform-dev": {},
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }

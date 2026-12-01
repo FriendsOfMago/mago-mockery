@@ -18,11 +18,17 @@ jobs:
           - php: "8.1"
             mago: "1.61.0"
             suite: floor
+          - php: "8.1"
+            mago: "1.62.0"
+            suite: floor
           - php: "8.2"
             mago: "1.60.2"
             suite: floor
           - php: "8.2"
             mago: "1.61.0"
+            suite: floor
+          - php: "8.2"
+            mago: "1.62.0"
             suite: floor
           - php: "8.3"
             mago: "1.60.2"
@@ -30,17 +36,26 @@ jobs:
           - php: "8.3"
             mago: "1.61.0"
             suite: full
+          - php: "8.3"
+            mago: "1.62.0"
+            suite: full
           - php: "8.4"
             mago: "1.60.2"
             suite: full
           - php: "8.4"
             mago: "1.61.0"
+            suite: full
+          - php: "8.4"
+            mago: "1.62.0"
             suite: full
           - php: "8.4"
             mago: "latest"
             suite: full
           - php: "8.5"
             mago: "1.61.0"
+            suite: full
+          - php: "8.5"
+            mago: "1.62.0"
             suite: full
           - php: "8.5"
             mago: "latest"
@@ -61,12 +76,12 @@ jobs:
       - name: Install dependencies (latest compatible Mago)
         if: matrix.mago == 'latest'
         run: |
-          composer install --no-interaction --prefer-dist --no-progress --ignore-platform-reqs
-          composer update --no-interaction --prefer-dist --no-progress --ignore-platform-reqs carthage-software/mago
+          composer install --no-interaction --prefer-dist --no-progress
+          composer update --no-interaction --prefer-dist --no-progress carthage-software/mago
 
       - name: Install dependencies (pinned Mago)
         if: matrix.mago != 'latest'
-        run: composer update --no-interaction --prefer-dist --no-progress --ignore-platform-reqs --with="carthage-software/mago:${{ matrix.mago }}"
+        run: composer update --no-interaction --prefer-dist --no-progress --with="carthage-software/mago:${{ matrix.mago }}"
 
       - name: Pre-warm Mago
         run: vendor/bin/mago --version
@@ -76,7 +91,7 @@ jobs:
         run: test "$(php vendor/bin/mago --version)" = "mago ${{ matrix.mago }}"
 
       - name: Syntax-check sources
-        run: find src bin -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find src bin resources -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: Validate extension
         run: vendor/bin/mago extension validate
