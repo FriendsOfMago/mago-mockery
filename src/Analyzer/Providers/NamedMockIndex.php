@@ -67,7 +67,6 @@ final class NamedMockIndex implements BeforeAnalysisHook
         'vendor' => true,
         '.git' => true,
         'node_modules' => true,
-        '.corpus-cache' => true,
         'var' => true,
         'cache' => true,
         'storage' => true,
