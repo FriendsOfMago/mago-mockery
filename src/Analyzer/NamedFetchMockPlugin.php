@@ -41,7 +41,7 @@ final class NamedFetchMockPlugin implements Plugin, MethodReturnTypeProvider
 
     public function register(PluginRegistry $registry): void
     {
-        $registry->registerCodebaseScanHook($this->index);
+        $registry->registerBeforeAnalysisHook($this->index);
         $registry->registerMethodReturnTypeProvider($this);
     }
 

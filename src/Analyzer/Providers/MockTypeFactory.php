@@ -310,7 +310,7 @@ final class MockTypeFactory
             }
 
             if ($classes === [] && $namedMocks !== null) {
-                $targetSets = $namedMocks->targetSetsForFetch($invocation->span, $literal);
+                $targetSets = $namedMocks->targetSetsForFetch($invocation->span, $literal, $codebase);
                 if ($targetSets !== null) {
                     $unionTypes = [];
                     foreach ($targetSets as $set) {

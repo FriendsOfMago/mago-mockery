@@ -8,6 +8,7 @@ use AlfredBez\MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\MockFactoryReturnTypeProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\MockHelperFunctionReturnTypeProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\MockTypeFactory;
+use AlfredBez\MagoMockery\Analyzer\Providers\NamedMockIndex;
 use AlfredBez\MagoMockery\Analyzer\Providers\NoArgumentFactoryProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\TraitMockConstantIssueFilter;
 use Mago\Sdk\Analyzer\Argument;
@@ -873,6 +874,30 @@ require_once dirname(__DIR__) . '/vendor/autoload.php';
     $check(
         $allowsUnionReturn !== null && count($allowsUnionReturn->atomicTypes) === 2,
         'allows(array{}|array{known: string}) must return HigherOrderMessage|(T&MockInterface).',
+    );
+
+    $namedIndex = new NamedMockIndex();
+    $traitSource = <<<'PHP'
+<?php
+namespace N;
+use Mockery;
+trait T1 { public function setUp(): void { Mockery::namedMock('A', Foo::class); } }
+trait T2 { public function setUp(): void { Mockery::namedMock('A', Bar::class); } }
+class C {
+    use T1, T2 { T1::setUp insteadof T2; }
+    public function testIt(): void { Mockery::fetchMock('A'); }
+}
+PHP;
+    $namedIndex->indexSource($traitSource);
+    $fetchNeedle = "Mockery::fetchMock('A')";
+    $fetchPos = strpos($traitSource, $fetchNeedle);
+    $check($fetchPos !== false, 'NamedMock trait test needle must exist.');
+    $traitResolved = $namedIndex->targetsForFetch(new Span($fetchPos, $fetchPos + strlen($fetchNeedle)), 'A');
+    $check($traitResolved === ['N\\Foo'], 'Trait insteadof must exclude losing trait lifecycle alias.');
+    $namedIndex->reset();
+    $check(
+        $namedIndex->targetsForFetch(new Span($fetchPos, $fetchPos + strlen($fetchNeedle)), 'A') === null,
+        'NamedMockIndex::reset() must clear indexed records between generations.',
     );
 
     fwrite(STDOUT, "Provider type and signature checks passed.\n");
