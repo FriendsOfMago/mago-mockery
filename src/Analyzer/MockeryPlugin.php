@@ -21,6 +21,7 @@ use Mago\Sdk\Analyzer\PluginRegistry;
 
 use function getenv;
 use function in_array;
+use function method_exists;
 use function strtolower;
 use function trim;
 
@@ -55,7 +56,17 @@ final class MockeryPlugin implements Plugin
         $registry->registerMethodReturnTypeProvider(new ExpectationAndMatcherSignatureProvider());
         $registry->registerMethodReturnTypeProvider(new VerificationProvider());
         $registry->registerMethodReturnTypeProvider(new HigherOrderMessageProvider());
-        $registry->registerClassInitializerProvider(new MockeryPhpUnitInitializer());
+        if (method_exists($registry, 'registerClassInitializer')) {
+            $registry->registerClassInitializer('Mockery\\Adapter\\Phpunit\\MockeryTestCase', 'mockeryTestSetUp');
+            $registry->registerClassInitializer('Mockery\\Adapter\\Phpunit\\MockeryTestCase', 'startMockery');
+            $registry->registerClassInitializer('Mockery\\Adapter\\Phpunit\\MockeryTestCase', 'setUp');
+            $registry->registerClassInitializer('Mockery\\Adapter\\Phpunit\\MockeryPHPUnitIntegration', 'startMockery');
+            $registry->registerClassInitializer('Mockery\\Adapter\\Phpunit\\MockeryPHPUnitIntegration', 'setUp');
+            $registry->registerClassInitializer('Mockery\\Adapter\\Phpunit\\MockeryTestCaseSetUp', 'mockeryTestSetUp');
+            $registry->registerClassInitializer('Mockery\\Adapter\\Phpunit\\MockeryTestCaseSetUp', 'setUp');
+        } else {
+            $registry->registerClassInitializerProvider(new MockeryPhpUnitInitializer());
+        }
         $registry->registerIssueFilterHook(new TraitMockConstantIssueFilter());
         $registry->registerEntryPoint(MethodTarget::exact('Mockery\\Adapter\\Phpunit\\MockeryTestCase', 'mockeryTestSetUp'));
         $registry->registerEntryPoint(MethodTarget::exact('Mockery\\Adapter\\Phpunit\\MockeryTestCase', 'mockeryTestTearDown'));

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use AlfredBez\MagoMockery\Analyzer\MockeryPlugin;
 use AlfredBez\MagoMockery\Analyzer\Providers\CompositeExpectationProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\ExpectationAndMatcherSignatureProvider;
 use AlfredBez\MagoMockery\Analyzer\Providers\HigherOrderMessageProvider;
@@ -24,6 +25,7 @@ use Mago\Sdk\Analyzer\Metadata\FunctionLikeMetadata;
 use Mago\Sdk\Analyzer\Metadata\MetadataFlags;
 use Mago\Sdk\Analyzer\Metadata\ParameterMetadata;
 use Mago\Sdk\Analyzer\Metadata\TypeMetadata;
+use Mago\Sdk\Analyzer\PluginRegistry;
 use Mago\Sdk\Analyzer\ReturnTypeProviderContext;
 use Mago\Sdk\Analyzer\Type;
 use Mago\Sdk\Analyzer\Type\ArrayItem;
@@ -899,6 +901,24 @@ PHP;
         $namedIndex->targetsForFetch(new Span($fetchPos, $fetchPos + strlen($fetchNeedle)), 'A') === null,
         'NamedMockIndex::reset() must clear indexed records between generations.',
     );
+
+    $pluginRegistry = new PluginRegistry();
+    (new MockeryPlugin())->register($pluginRegistry);
+    if (method_exists($pluginRegistry, 'getClassInitializers')) {
+        $check(
+            $pluginRegistry->getClassInitializerProviders() === [],
+            'Mago 1.62.0+ must not register IPC ClassInitializerProvider when declarative initializers are available.',
+        );
+        $check(
+            count($pluginRegistry->getClassInitializers()) >= 5,
+            'Mago 1.62.0+ must register declarative class initializers for Mockery PHPUnit hooks.',
+        );
+    } else {
+        $check(
+            count($pluginRegistry->getClassInitializerProviders()) === 1,
+            'Mago < 1.62.0 must fall back to MockeryPhpUnitInitializer.',
+        );
+    }
 
     fwrite(STDOUT, "Provider type and signature checks passed.\n");
 })();
