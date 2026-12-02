@@ -156,7 +156,7 @@ final class DocsCheck
         foreach ($contentsByPage as $page => $raw) {
             $pageDir = dirname($page);
             foreach (self::nonFencedLines($raw) as $line) {
-                $stripped = (string) preg_replace('/(`+)(?!`)(.*?)(?<!`)\1/', '', $line);
+                $stripped = (string) preg_replace('/(`+)(?!`)(.*?)(?<!`)\1/', 'CODE', $line);
                 if (preg_match_all('/(?<!!)\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)/', $stripped, $matches) === 0) {
                     continue;
                 }
