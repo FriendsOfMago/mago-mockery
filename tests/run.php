@@ -5,6 +5,7 @@ declare(strict_types=1);
 chdir(dirname(__DIR__));
 
 require __DIR__ . '/check-providers.php';
+require __DIR__ . '/check-docs.php';
 
 $failures = 0;
 

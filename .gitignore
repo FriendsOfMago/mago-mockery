@@ -7,3 +7,5 @@
 /.pytest_cache/
 .corpus-cache/
 corpus-report.json
+.venv/
+site/
