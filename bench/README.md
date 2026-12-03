@@ -51,10 +51,18 @@ python3 -m pip install -r bench/requirements.txt
 python3 -B -m pytest -p no:cacheprovider bench/test_benchmarks.py --codspeed --codspeed-mode=walltime
 ```
 
+To run them through the [CodSpeed CLI](https://codspeed.io/docs/cli) (5.2 or
+newer) and upload the results, as CI does:
+
+```bash
+codspeed run -m simulation --simulation-track-subprocess
+```
+
 Set `PHP_BINARY` when PHP is outside `PATH`, and `MAGO_BIN` when the Composer
 entrypoint needs an explicit binary path. CodSpeed uses `codspeed.yml` and the
-workflow's OpenID Connect authentication. Enable the repository in CodSpeed
-before expecting uploaded comparisons.
+workflow's OpenID Connect authentication. The workflow runs on pushes to `main`
+and on pull requests, once in `simulation` mode on `ubuntu-latest` and once in
+`walltime` mode on a CodSpeed macro runner.
 
 The [pytest-codspeed reference](https://codspeed.io/docs/reference/pytest-codspeed)
 documents the benchmark fixture and walltime options.

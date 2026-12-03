@@ -6,6 +6,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- The CodSpeed workflow runs on pushes to `main` and on pull requests. It measures the benchmarks in `simulation` mode on `ubuntu-latest` and in `walltime` mode on a CodSpeed macro runner, a dedicated bare-metal machine that avoids the CPU drift of mixed `ubuntu-latest` hosts.
+
 ## [1.0.2] - 2026-11-27
 
 ### Fixed
