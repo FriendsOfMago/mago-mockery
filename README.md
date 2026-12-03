@@ -1,6 +1,7 @@
 # friendsofmago/mago-mockery
 
 [![ci](https://github.com/FriendsOfMago/mago-mockery/actions/workflows/ci.yml/badge.svg)](https://github.com/FriendsOfMago/mago-mockery/actions/workflows/ci.yml)
+[![CodSpeed](https://img.shields.io/endpoint?url=https://codspeed.io/badge.json)](https://app.codspeed.io/FriendsOfMago/mago-mockery?utm_source=badge)
 [![Packagist version](https://img.shields.io/packagist/v/friendsofmago/mago-mockery.svg)](https://packagist.org/packages/friendsofmago/mago-mockery)
 [![Packagist downloads](https://img.shields.io/packagist/dt/friendsofmago/mago-mockery.svg)](https://packagist.org/packages/friendsofmago/mago-mockery)
 ![PHP](https://img.shields.io/badge/php-%5E8.1-777BB4)
