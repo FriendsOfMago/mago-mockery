@@ -1,16 +1,30 @@
 # Changelog
 
-All notable changes to `alfredbez/mago-mockery` are documented in this file.
+All notable changes to `friendsofmago/mago-mockery` (formerly `alfredbez/mago-mockery`) are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-03
+
+First release under the `FriendsOfMago` organization (`friendsofmago/mago-mockery`), succeeding `alfredbez/mago-mockery`.
+
+### Added
+
+- Composer package `friendsofmago/mago-mockery` with `"replace": { "alfredbez/mago-mockery": "self.version" }` for drop-in migration.
+- `MockeryExtension::plugins()` public entrypoint and `resources/worker.php` worker script for standalone and composed extension workers.
+- Zensical `0.1.1` documentation site deployed to GitHub Pages (`https://friendsofmago.github.io/mago-mockery/`) with `llms.txt`, `llms-full.txt`, and `tests/DocsCheck.php` docs-as-code verification across all PHP CI legs.
+
 ### Changed
 
+- Renamed diagnostic code prefix from `alfredbez/mockery/*` to `mockery/*` (`mockery/unknown-mocked-method`).
 - The CodSpeed workflow runs on pushes to `main` and on pull requests. It measures the benchmarks in `simulation` mode on `ubuntu-latest` and in `walltime` mode on a CodSpeed macro runner, a dedicated bare-metal machine that avoids the CPU drift of mixed `ubuntu-latest` hosts.
+- Verified across PHP `8.1` through `8.5`, Mockery `^1.6`, and Mago `1.60.2` through `1.62.0`.
 
-## [1.0.2] - 2026-11-27
+## [Legacy alfredbez/mago-mockery releases]
+
+### [1.0.2] - 2026-11-27
 
 ### Fixed
 
@@ -23,7 +37,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `StrictAllowanceResolver` invalidates `$this->*` allowances on user helper calls and `$self = $this` aliases while exempting `PHPUnit\Framework\*` and `Mockery\*` calls, restricts chain stripping to fluent methods, and tracks by-reference calls and unpacked reference arguments; `StrictMockedMethodHook` checks every member of finite literal-string unions with case-insensitive deduplication.
 - Documented `-d memory_limit=512M` worker headroom for large codebases in `README.md`.
 
-## [1.0.1] - 2026-11-26
+### [1.0.1] - 2026-11-26
 
 ### Changed
 
@@ -33,7 +47,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - `MockTypeFactory` reuses the plain-class type cache for non-generic `NamedObjectType` targets (object partial mocks and plain `class-string<T>` arguments) and normalizes empty parameter and variance lists to `null`, restoring `factory_partial` performance while keeping generic and remapped targets uncached to prevent collisions.
 
-## [1.0.0] - 2026-11-26
+### [1.0.0] - 2026-11-26
 
 ### Added
 
@@ -49,21 +63,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Strict mode reports exactly one `alfredbez/mockery/unknown-mocked-method` diagnostic for an unknown higher-order call instead of cascading `non-documented-method`.
 - `Mockery::fetchMock()` resolves `namedMock()` aliases from the same method or from the enclosing class `setUp()`, `startMockery()`, `mockeryTestSetUp()`, and `#[Before]` hooks, and no longer leaks aliases from sibling test methods or other classes in the same file.
 
-## [0.1.3] - 2026-11-25
+### [0.1.3] - 2026-11-25
 
 ### Fixed
 
 - Trait constant access filtering separates `static` local variables from reference-escaped cells so pure built-in literal calls preserve current static-local mock provenance, while calls that may re-enter, first-call-only static initializers, magic methods, destructors, and reference escapes still invalidate stale state.
 - Trait constant access filtering models guaranteed first iterations for `do ... while` loops with statically falsy conditions without dropping later-iteration or post-reassignment diagnostics, and retains mock provenance through `shouldDeferMissing()` (also mirrored in strict allowance resolution), `clone` expressions (including PHP 8.5 named-argument `clone(...)`), and null-coalescing `??=` / `??` refinement from known-null and mock-or-null states.
 
-## [0.1.2] - 2026-11-25
+### [0.1.2] - 2026-11-25
 
 ### Fixed
 
 - Trait constant access filtering enforces intra-procedural path dominance so conditional mock assignments with a reachable non-mock path retain Mago's `direct-trait-constant-access` diagnostic, while dominated mocks across straight-line code, both branches, and post-conditional reassignments stay clean.
 - Trait constant access filtering tracks by-reference aliases (`$alias = &$mock`), reference-group invalidation, `unset()` detachment, reference cycles, escaped references, and by-reference call arguments so valid mock aliases no longer emit `direct-trait-constant-access` while non-mock and invalidated aliases keep the diagnostic.
 
-## [0.1.1] - 2026-11-24
+### [0.1.1] - 2026-11-24
 
 ### Fixed
 
@@ -73,7 +87,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - `Mockery::fetchMock()` and `Container::fetchMock()` resolve same-file `Mockery::namedMock()` targets while keeping cross-file and colliding spans unresolved.
 - Trait constant access filtering covers `Mockery\Container::mock()` and parenthesized factory expressions, verifies Mockery container identity, and stops suppressing after a mock variable is reassigned to a plain trait class-string.
 
-## [0.1.0] - 2026-11-22
+### [0.1.0] - 2026-11-22
 
 Version `0.1.0` targets Mago `^1.60.2` (verified on `1.60.2` and `1.61.0`) and Mockery `^1.6`.
 
