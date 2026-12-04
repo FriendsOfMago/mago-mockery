@@ -2,7 +2,6 @@
     "max_errors": 0,
     "by_code": {
         "invalid-type-cast": 1,
-        "possibly-invalid-array-access": 1,
-        "redundant-null-coalesce": 1
+        "possibly-invalid-array-access": 1
     }
 }

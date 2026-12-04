@@ -49,6 +49,9 @@ jobs:
             mago: "1.62.0"
             suite: full
           - php: "8.4"
+            mago: "1.63.2"
+            suite: full
+          - php: "8.4"
             mago: "latest"
             suite: full
           - php: "8.5"
@@ -120,7 +123,7 @@ jobs:
           tools: composer
 
       - name: Install dependencies
-        run: composer update --no-interaction --prefer-dist --no-progress --with="carthage-software/mago:1.61.0"
+        run: composer update --no-interaction --prefer-dist --no-progress --with="carthage-software/mago:1.63.2"
 
       - name: Pre-warm Mago
         run: vendor/bin/mago --version

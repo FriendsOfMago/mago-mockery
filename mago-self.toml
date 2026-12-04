@@ -27,5 +27,9 @@ ignore = [
     "redundant-type-inference",
     "reference-constraint-violation",
     "unevaluated-code",
+    # Mago >= 1.62 knows registerClassInitializer() exists, so the
+    # method_exists() fallback in MockeryPlugin::register() looks dead while it
+    # still has to support older Mago versions.
+    "unreachable-else-clause",
     "unused-parameter",
 ]

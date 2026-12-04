@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Changed
+
+- Self-analysis runs on Mago `1.63.2` and its baseline follows the renamed docblock diagnostics (`redundant-condition` became `redundant-condition-given-docblock-type`). The fixture expectations pick the diagnostic code by Mago version, so `1.60.2` through `1.63.x` stay green.
+- Dropped a redundant `??` fallback in `TraitMockAliasState::join()` that Mago `1.63` reports as a docblock contradiction.
+- Verified across Mago `1.60.2` through `1.63.2`; new CI leg `PHP 8.4 / Mago 1.63.2 / full`.
+
 ## [0.1.0] - 2026-12-03
 
 First release under the `FriendsOfMago` organization (`friendsofmago/mago-mockery`), succeeding `alfredbez/mago-mockery`.
