@@ -358,7 +358,7 @@ final class TraitMockAliasState
             }
 
             $newId = $joined->nextCell++;
-            $joined->cells[$newId] = self::makeCell($value ?? self::unknownValue(), $escaped, $staticLocal);
+            $joined->cells[$newId] = self::makeCell($value, $escaped, $staticLocal);
             foreach ($groupVars as $varName) {
                 $joined->vars[$varName] = $newId;
             }

@@ -21,6 +21,10 @@ if (preg_match('/^mago (\d+\.\d+\.\d+)/', $version, $versionMatch) !== 1 || vers
     exit(1);
 }
 $magoAtLeast161 = version_compare($versionMatch[1], '1.61.0', '>=');
+// Mago 1.63 renamed `redundant-condition` to a docblock-aware code for docblock-typed receivers.
+$redundantConditionCode = version_compare($versionMatch[1], '1.63.0', '>=')
+    ? 'redundant-condition-given-docblock-type'
+    : 'redundant-condition';
 
 $validated = run([...$magoCommand, 'extension', 'validate']);
 fwrite(STDOUT, "extension validate (exit {$validated['exit']}):\n");
@@ -176,7 +180,7 @@ $expected = [
             'non-existent-method' => 19,
             'null-argument' => 1,
             'possibly-invalid-argument' => 4,
-            'redundant-condition' => 1,
+            $redundantConditionCode => 1,
             'too-many-arguments' => 1,
             'unreachable-else-clause' => 1,
         ],
@@ -200,7 +204,7 @@ $expected = [
             'invalid-return-statement' => 1,
             'non-documented-method' => 8,
             'non-existent-method' => 9,
-            'redundant-condition' => 1,
+            $redundantConditionCode => 1,
             'unreachable-else-clause' => 1,
         ],
         'tests/fixtures/SignatureOverridesAndUnionsNegative.php' => [
