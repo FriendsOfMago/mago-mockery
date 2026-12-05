@@ -21,8 +21,9 @@ if (preg_match('/^mago (\d+\.\d+\.\d+)/', $version, $versionMatch) !== 1 || vers
     exit(1);
 }
 $magoAtLeast161 = version_compare($versionMatch[1], '1.61.0', '>=');
+$magoAtLeast163 = version_compare($versionMatch[1], '1.63.0', '>=');
 // Mago 1.63 renamed `redundant-condition` to a docblock-aware code for docblock-typed receivers.
-$redundantConditionCode = version_compare($versionMatch[1], '1.63.0', '>=')
+$redundantConditionCode = $magoAtLeast163
     ? 'redundant-condition-given-docblock-type'
     : 'redundant-condition';
 
@@ -47,6 +48,12 @@ fwrite(STDOUT, "\n");
 $expected = [
     false => [
         'tests/fixtures/ExpectationChains.php' => [],
+        // Mago 1.63+ (#2915) routes unresolved first-class callables to CallableSignatureProvider
+        // and reports declined methods; 1.60.2 through 1.62.0 left them silent.
+        'tests/fixtures/FirstClassCallableProviders.php' => $magoAtLeast163 ? [
+            'never-return' => 1,
+            'non-existent-method' => 1,
+        ] : [],
         'tests/fixtures/MockSpecs.php' => [],
         'tests/fixtures/Positive.php' => [],
         'tests/fixtures/TraitConstantDominanceAndAliases.php' => [],
@@ -126,6 +133,10 @@ $expected = [
             'null-argument' => 1,
             'possible-method-access-on-null' => 1,
             'too-few-arguments' => 2,
+        ],
+        'tests/fixtures/FirstClassCallableProviders.php' => [
+            'never-return' => 2,
+            'non-existent-method' => 2,
         ],
         'tests/fixtures/MockSpecs.php' => [
             'impossible-assignment' => 1,
@@ -504,6 +515,34 @@ $failures += assertMessageCount(
     'acceptGreeter',
     0,
 );
+if ($magoAtLeast163) {
+    $failures += assertMessageCount(
+        'with extension',
+        $with,
+        'tests/fixtures/FirstClassCallableProviders.php',
+        'non-existent-method',
+        'Method `asUndefined` does not exist on type `MockeryFixture\\ApiClient`',
+        1,
+    );
+    foreach (['non-existent-method', 'never-return'] as $expectedCode) {
+        $foundOnDeclinedLine = 0;
+        foreach ($with as $issue) {
+            if (
+                $issue['file'] === 'tests/fixtures/FirstClassCallableProviders.php'
+                && $issue['code'] === $expectedCode
+                && $issue['line'] === 27
+            ) {
+                $foundOnDeclinedLine++;
+            }
+        }
+        if ($foundOnDeclinedLine === 1) {
+            fwrite(STDOUT, "ok  with extension  tests/fixtures/FirstClassCallableProviders.php:27  {$expectedCode} = 1\n");
+        } else {
+            $failures++;
+            fwrite(STDERR, "FAIL with extension  tests/fixtures/FirstClassCallableProviders.php:27  expected 1 {$expectedCode}, actual {$foundOnDeclinedLine}\n");
+        }
+    }
+}
 
 $phpunitWith = analyze(false, 'tests/phpunit-integration.toml');
 $phpunitWithout = analyze(true, 'tests/phpunit-integration.toml');
