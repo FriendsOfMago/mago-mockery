@@ -66,8 +66,8 @@
                 "mixed-assignment": 2,
                 "non-documented-method": 5,
                 "non-existent-method": 28,
-                "non-existent-property": 3,
                 "possibly-invalid-argument": 1,
+                "possibly-non-existent-property": 2,
                 "too-many-arguments": 6
             }
         },
@@ -100,8 +100,8 @@
                 "mockery/unknown-mocked-method": 9,
                 "non-documented-method": 5,
                 "non-existent-method": 28,
-                "non-existent-property": 3,
                 "possibly-invalid-argument": 1,
+                "possibly-non-existent-property": 2,
                 "too-many-arguments": 6
             }
         }

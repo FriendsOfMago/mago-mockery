@@ -6,11 +6,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- First-class callable fixture (`tests/fixtures/FirstClassCallableProviders.php`) covering a provider-resolved mock method and a provider-declined non-mock method on Mago `1.63+` (upstream `#2915`), gated so `1.60.2` through `1.62.0` lanes stay green.
+
 ### Changed
 
-- Self-analysis runs on Mago `1.63.2` and its baseline follows the renamed docblock diagnostics (`redundant-condition` became `redundant-condition-given-docblock-type`). The fixture expectations pick the diagnostic code by Mago version, so `1.60.2` through `1.63.x` stay green.
-- Dropped a redundant `??` fallback in `TraitMockAliasState::join()` that Mago `1.63` reports as a docblock contradiction.
-- Verified across Mago `1.60.2` through `1.63.2`; new CI leg `PHP 8.4 / Mago 1.63.2 / full`.
+- Self-analysis runs on Mago `1.64.0` (moved from `1.61.0` to `1.63.2`, then `1.64.0`) with zero errors and the two-code baseline (`invalid-type-cast`, `possibly-invalid-array-access`) after dropping the `redundant-null-coalesce` allowance alongside the removed `??` fallback in `TraitMockAliasState::join()`.
+- Analyzer fixture expectations pick `redundant-condition-given-docblock-type` on Mago `1.63+` and `redundant-condition` on `1.60.2` through `1.62.0`.
+- Updated `tools/corpus-baseline.json` for Mago `1.64.0`: on `mockery` and `mockery:strict`, two undeclared property reads on a non-final mock reclassified from `non-existent-property` (`3` to `0`) to `possibly-non-existent-property` (`0` to `2`).
+- CI runs pinned `1.60.2`, `1.61.0`, `1.62.0`, `1.63.2`, and floating `latest` test legs, plus pinned `1.64.0` self-analysis; `docs/limitations.md` matches the CI matrix.
 
 ## [0.1.0] - 2026-12-03
 

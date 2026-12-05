@@ -123,7 +123,7 @@ jobs:
           tools: composer
 
       - name: Install dependencies
-        run: composer update --no-interaction --prefer-dist --no-progress --with="carthage-software/mago:1.63.2"
+        run: composer update --no-interaction --prefer-dist --no-progress --with="carthage-software/mago:1.64.0"
 
       - name: Pre-warm Mago
         run: vendor/bin/mago --version
