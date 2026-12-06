@@ -22,6 +22,7 @@ if (preg_match('/^mago (\d+\.\d+\.\d+)/', $version, $versionMatch) !== 1 || vers
 }
 $magoAtLeast161 = version_compare($versionMatch[1], '1.61.0', '>=');
 $magoAtLeast163 = version_compare($versionMatch[1], '1.63.0', '>=');
+$magoAtLeast165 = version_compare($versionMatch[1], '1.65.0', '>=');
 // Mago 1.63 renamed `redundant-condition` to a docblock-aware code for docblock-typed receivers.
 $redundantConditionCode = $magoAtLeast163
     ? 'redundant-condition-given-docblock-type'
@@ -111,7 +112,8 @@ $expected = [
             // totallyFakeExpectationMethod on CompositeExpectation
             'non-documented-method' => 1,
             // Greeter mock & overload:Greeter mock passed where an ApiClient is expected + invalid expectation/matcher args
-            'invalid-argument' => 15,
+            // (+ ApiClient&MockInterface passed to Greeter&MockInterface on Mago 1.65.0+)
+            'invalid-argument' => $magoAtLeast165 ? 16 : 15,
             // chaining after void returns: CompositeExpectation::add(), shouldNotHaveReceived('name'),
             // shouldNotHaveBeenCalled(), and higher-order shouldNotHaveReceived()->greet()
             'invalid-method-access' => 4,
@@ -502,19 +504,27 @@ $failures += assertMessageCount(
     1,
 );
 
-// KNOWN GAP (Mago 1.60.2): an argument check whose parameter type is itself an
-// intersection accepts a mismatching primary class. Negative.php keeps one
-// such call (apiClientMockIntoGreeter); it must stay silent until Mago compares
-// intersections member by member. The histogram above records the current
-// count, so a fix shows up as a new invalid-argument issue there.
-$failures += assertMessageCount(
-    'with extension',
-    $with,
-    'tests/fixtures/Negative.php',
-    'invalid-argument',
-    'acceptGreeter',
-    0,
-);
+// Mago 1.65.0+ compares intersection-to-intersection arguments member by member;
+// 1.60.2 through 1.64.0 leave apiClientMockIntoGreeter() silent.
+if ($magoAtLeast165) {
+    $failures += assertMessageCount(
+        'with extension',
+        $with,
+        'tests/fixtures/Negative.php',
+        'invalid-argument',
+        'MockeryFixture\\Support::acceptGreeter`: expected `MockeryFixture\\Greeter&Mockery\\MockInterface`, but found `MockeryFixture\\ApiClient&Mockery\\MockInterface`',
+        1,
+    );
+} else {
+    $failures += assertMessageCount(
+        'with extension',
+        $with,
+        'tests/fixtures/Negative.php',
+        'invalid-argument',
+        'acceptGreeter',
+        0,
+    );
+}
 if ($magoAtLeast163) {
     $failures += assertMessageCount(
         'with extension',
