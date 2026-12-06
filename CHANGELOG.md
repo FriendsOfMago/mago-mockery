@@ -12,10 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Changed
 
-- Self-analysis runs on Mago `1.64.0` (moved from `1.61.0` to `1.63.2`, then `1.64.0`) with zero errors and the two-code baseline (`invalid-type-cast`, `possibly-invalid-array-access`) after dropping the `redundant-null-coalesce` allowance alongside the removed `??` fallback in `TraitMockAliasState::join()`.
-- Analyzer fixture expectations pick `redundant-condition-given-docblock-type` on Mago `1.63+` and `redundant-condition` on `1.60.2` through `1.62.0`.
-- Updated `tools/corpus-baseline.json` for Mago `1.64.0`: on `mockery` and `mockery:strict`, two undeclared property reads on a non-final mock reclassified from `non-existent-property` (`3` to `0`) to `possibly-non-existent-property` (`0` to `2`).
-- CI runs pinned `1.60.2`, `1.61.0`, `1.62.0`, `1.63.2`, and floating `latest` test legs, plus pinned `1.64.0` self-analysis; `docs/limitations.md` matches the CI matrix.
+- Self-analysis runs on Mago `1.65.0` (moved from `1.61.0` through `1.63.2` and `1.64.0` to `1.65.0`) with zero errors and the two-code baseline (`invalid-type-cast`, `possibly-invalid-array-access`) after dropping the `redundant-null-coalesce` allowance alongside the removed `??` fallback in `TraitMockAliasState::join()`.
+- Analyzer fixture expectations assert `invalid-argument` for mismatched intersection-to-intersection arguments (`tests/fixtures/Negative.php`) on Mago `1.65.0+` while keeping `1.60.2` through `1.64.0` silent, and pick `redundant-condition-given-docblock-type` on Mago `1.63+` versus `redundant-condition` on `1.60.2` through `1.62.0`.
+- Updated `tools/corpus-baseline.json` for Mago `1.64.0` (unchanged on `1.65.0`). On `mockery` and `mockery:strict`, `non-existent-property` dropped from `3` to `0` because two undeclared property reads on a non-final mock reclassified to `possibly-non-existent-property` (`0` to `2`) and one on an `#[AllowDynamicProperties]` class was fixed by Mago `#2911`.
+- CI runs pinned `1.60.2`, `1.61.0`, `1.62.0`, `1.63.2`, `1.64.0`, and floating `latest` test legs, plus pinned `1.65.0` self-analysis. `docs/limitations.md` matches the CI matrix and narrows the intersection-to-intersection note to Mago `1.60.2` through `1.64.0`.
 
 ## [0.1.0] - 2026-12-03
 

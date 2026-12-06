@@ -250,12 +250,12 @@
       "sources": ["phpstan-mockery-test"],
       "fixture": "<?php interface Greeter {} final class ApiClient {} function take(Greeter&Mockery\\MockInterface $g): void {} take(Mockery::mock(ApiClient::class));",
       "semantics": "An ApiClient&MockInterface mock does not satisfy a Greeter&MockInterface parameter.",
-      "analyzer_expectation": "Report invalid-argument when passing ApiClient&MockInterface to Greeter&MockInterface. Confirmed still an upstream Mago 1.60.2 limitation tracked in Negative.php and tests/run.php.",
-      "negative_control": "IntersectionControl.php confirms plain PHP intersection checking is unaffected; Negative.php pins the known gap count (0) so an upstream Mago fix surfaces immediately.",
+      "analyzer_expectation": "Report invalid-argument when passing ApiClient&MockInterface to Greeter&MockInterface on Mago 1.65.0+. Mago 1.60.2 through 1.64.0 left intersection-to-intersection argument checks silent.",
+      "negative_control": "IntersectionControl.php confirms plain PHP intersection checking is unaffected; Negative.php and tests/run.php assert the invalid-argument diagnostic on Mago 1.65.0+ and preserve the 0-count expectation on Mago 1.60.2 through 1.64.0.",
       "priority": "P1",
-      "versions": "Confirmed known upstream gap on Mago 1.60.2.",
+      "versions": "Verified on Mago 1.65.0 (known upstream gap on Mago 1.60.2 through 1.64.0).",
       "coverage": ["tests/fixtures/Negative.php", "tests/fixtures/IntersectionControl.php", "tests/run.php"],
-      "status": "candidate"
+      "status": "covered"
     },
     {
       "id": "MOCKERY-G002",

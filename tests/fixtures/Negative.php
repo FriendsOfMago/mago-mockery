@@ -147,10 +147,9 @@ final class Negative extends Support
     }
 
     /**
-     * KNOWN GAP (Mago 1.60.2): an extension-supplied intersection compared
-     * against an intersection parameter is accepted. This call must report
-     * "argument #1 expects Greeter&MockInterface, found ApiClient&MockInterface"
-     * once Mago compares intersections member by member.
+     * Mago 1.65.0+ reports invalid-argument when passing ApiClient&MockInterface
+     * to a Greeter&MockInterface parameter (Mago 1.60.2 through 1.64.0 left
+     * intersection-to-intersection checks silent).
      */
     public function apiClientMockIntoGreeter(): void
     {
